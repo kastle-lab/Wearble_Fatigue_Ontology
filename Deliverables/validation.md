@@ -91,3 +91,41 @@ ORDER BY ?model
 | Fitbit Air | Location.Wrist|
 | Garmin Fenix7 | Location.Wrist|
 | Oura 4 | Location.Finger|
+
+## Competency Question Name
+
+**Competency Question:** "Which agents have no observations of a Sleep Measure?"
+
+**Bridged Datasets:** Oura data, Google Fitbit, Amelia's data
+
+**SPARQL Query:**
+
+```sparql
+PREFIX bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+
+SELECT ?agentID
+WHERE {
+  ?agent a bio:Actor ;
+         bio:hasIdentifier/bio:identifierAsText ?agentID .
+  FILTER NOT EXISTS {
+    ?obs bio:hasFeatureOfInterest ?agent ;
+         bio:observedProperty ?measure .
+    ?measure a bio:SleepMeasure .
+  }
+}
+ORDER BY ?agentID
+```
+
+**Results:**
+
+| agentId    |
+| :---------: |
+| SUB101|
+| SUB11 |
+| SUB1910 |
+| SUB4 |
+| SUB400 |
+| SUB500 |
+| SUB693 |
+| SUB700 |
+| SUB890 |
