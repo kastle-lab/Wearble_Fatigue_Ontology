@@ -1,76 +1,93 @@
 # Validation
 
-## CQ1: Physiological measures a device can collect
+## Competency Question Name
 
-**Competency Question:** "What physiological measures is a device capable of collecting?"
+**Competency Question:** " Which physiological measures did each wearable record?"
 
-**SPARQL Query:**
-
-```sparql
-PREFIX o: <http://www.semanticweb.org/user/ontologies/2026/10/>
-
-SELECT DISTINCT ?measure
-WHERE {
-  ?measure a o:PhysiologicalMeasure .
-}
-ORDER BY ?measure
-```
-
-**Results:**
-
-| measure              |
-| :------------------: |
-| HeartRate            |
-| HeartRateVariability |
-| RespiratoryRate      |
-| SpO2                 |
-| Stress               |
-
-## CQ2: Surveys answered by an agent
-
-**Competency Question:** "What specific survey(s) did an agent (SUB7) answer?"
+**Bridged Datasets:** Oura data, Google Fitbit, Amelia's data
 
 **SPARQL Query:**
 
 ```sparql
-PREFIX o: <http://www.semanticweb.org/user/ontologies/2026/10/>
+PREFIX bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
 
-SELECT DISTINCT ?survey
+SELECT DISTINCT ?model ?measure
 WHERE {
-  ?response o:providedBy ?subject ;
-            o:answers ?item .
-  ?survey o:hasItem ?item .
-  FILTER (STRAFTER(STR(?subject), "/actor/") = "SUB7")
+  ?wearable a bio:Wearable ;
+            bio:hasModel ?model ;
+            bio:madeObservation ?obs .
+  ?obs bio:observedProperty ?measure .
+  ?measure a bio:PhysiologicalMeasure .
 }
-ORDER BY ?survey
+ORDER BY ?model ?measure
 ```
 
 **Results:**
 
-| survey    |
-| :-------: |
-| Fatigue   |
-| FlowScale |
-| NASA_TLX  |
+| model| measure              | 
+| :------------:| :------------------: | 
+| Garmin Fenix7| HeartRate            | 
+| Garmin Fenix7| HeartRateVariability | 
+| Garmin Fenix7| RespiratoryRate      |
+| Garmin Fenix7| SpO2                 |
+| Garmin Fenix7| Stress               |
+| Oura 4| HeartRate            | 
 
-## CQ3: Wearables worn by an agent
+## Competency Question Name
 
-**Competency Question:** "What wearable(s) did the agent (SUB7) wear?"
+**Competency Question:** "In which unit is a given physiological measure recorded, for each wearable?"
+
+**Bridged Datasets:** Oura data, Google Fitbit, Amelia's data
 
 **SPARQL Query:**
 
 ```sparql
-PREFIX o: <http://www.semanticweb.org/user/ontologies/2026/10/>
+PREFIX bio:   <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+PREFIX bio-r: <http://www.semanticweb.org/user/ontologies/2026/10/bio/resource#>
 
-SELECT DISTINCT ?wearable
+SELECT DISTINCT ?model ?unit
 WHERE {
-  ?subject o:wears ?wearable .
-  FILTER (STRAFTER(STR(?subject), "/actor/") = "SUB7")
+  ?wearable a bio:Wearable ;
+            bio:hasModel ?model ;
+            bio:madeObservation ?obs .
+  ?obs bio:observedProperty bio-r:PhysiologicalMeasure.HeartRate ;
+       bio:hasResult/bio:hasQuantity/bio:hasQuantityValue/bio:hasUnit ?unit .
 }
+ORDER BY ?model
 ```
 
 **Results:**
 
-| wearable    |
-| :---------: |
-| GarminWatch |
+|model| unit    |
+|:----------:| :-------: |
+|Garmin Fenix7|  Unit.BeatsPerMinute  |
+|Oura 4| Unit.BeatsPerMinute  |
+
+
+## Competency Question Name
+
+**Competency Question:** "On which body location was each wearable worn?"
+
+**Bridged Datasets:** Oura data, Google Fitbit, Amelia's data
+
+**SPARQL Query:**
+
+```sparql
+PREFIX bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+
+SELECT DISTINCT ?model ?location
+WHERE {
+  ?wearable a bio:Wearable ;
+            bio:hasModel ?model ;
+            bio:isLocated ?location .
+}
+ORDER BY ?model
+```
+
+**Results:**
+
+|model| wearable    |
+|:------------:| :---------: |
+| Fitbit Air | Location.Wrist|
+| Garmin Fenix7 | Location.Wrist|
+| Oura 4 | Location.Finger|
