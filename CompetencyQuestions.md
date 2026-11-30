@@ -11,8 +11,7 @@
 
 13. Which agents have no observations of a given physiological measure?
 
-15. Which measurements are stored as raw signals versus aggregated summaries? 
-16. Which physiological measurements are directly comparable across wearable(s) without transformation?
+
 17. How many sessions does each agent complete?
 18.	Which wearable(s) did an agent wear, and which model was each?
 19.	What physiological measurements were measured for the agent?
@@ -29,3 +28,5 @@
 
 22.	What properties were measured for the transportation mode? - DELETE THIS QUESTION AND REPLACE WITH ABOVE
 32.	What was the mode of transportation? - DELETE or REWORD
+15. Which measurements are stored as raw signals versus aggregated summaries? - Not covered
+16. Which physiological measurements are directly comparable across wearable(s) without transformation? - Not covered
