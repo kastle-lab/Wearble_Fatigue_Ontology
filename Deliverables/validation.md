@@ -160,3 +160,72 @@ ORDER BY ?survey
 | Survey.FatigueRating         | 
 | Survey.FlowScale | 
 | Survey.NASA_TLX    |
+
+
+## Competency Question Name
+
+**Competency Question:** " What was the agent’s survey response?"
+
+**Bridged Datasets:** Amelia's data
+
+**SPARQL Query:**
+
+```sparql
+PREFIX bio:   <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+PREFIX bio-r: <http://www.semanticweb.org/user/ontologies/2026/10/bio/resource#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?item ?value
+WHERE {
+  ?agent bio:hasIdentifier/bio:identifierAsText "SUB101"^^xsd:string .
+  ?response a bio:Response ;
+            bio:providedBy ?agent ;
+            bio:answers ?item ;
+            bio:hasResult/bio:hasQuantity/bio:hasQuantityValue/bio:hasNumericValue ?value .
+  bio-r:Survey.FatigueRating bio:hasItem ?item .
+}
+
+```
+
+**Results:**
+
+| item | value              | 
+| :------------:| :------------------: | 
+| SurveyItem.fatigue | 3      | 
+| SurveyItem.fatigue | 3 | 
+| SurveyItem.fatigue | 3     |
+| SurveyItem.fatigue | 3     |
+| SurveyItem.fatigue | 3     |
+
+
+## Competency Question Name
+
+**Competency Question:** " What physiological measures were measured for an agent?"
+
+**Bridged Datasets:** Amelia's data
+
+**SPARQL Query:**
+
+```sparql
+PREFIX bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?measure
+WHERE {
+  ?agent bio:hasIdentifier/bio:identifierAsText "SUB101"^^xsd:string .
+  ?obs bio:hasFeatureOfInterest ?agent ;
+       bio:observedProperty ?measure .
+  ?measure a bio:PhysiologicalMeasure .
+}
+ORDER BY ?measure
+```
+
+**Results:**
+
+| measure              | 
+| :------------------: | 
+| HeartRate            | 
+| HeartRateVariability | 
+| RespiratoryRate      |
+| SpO2                 |
+| Stress               |
