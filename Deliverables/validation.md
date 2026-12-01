@@ -229,3 +229,44 @@ ORDER BY ?measure
 | RespiratoryRate      |
 | SpO2                 |
 | Stress               |
+
+
+## Competency Question Name
+
+**Competency Question:** " Which wearable(s) did the agents wear, and which model was each?"
+
+**Bridged Datasets:** Oura data, Google Fitbit, Amelia's data, Stacie's data
+
+**SPARQL Query:**
+
+```sparql
+PREFIX bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+
+SELECT ?agentID ?wearable ?model
+WHERE {
+  ?agent bio:hasIdentifier/bio:identifierAsText ?agentID ;
+         bio:wears ?wearable .
+  OPTIONAL { ?wearable bio:hasModel ?model }
+}
+ORDER BY ?agentID ?wearable
+
+```
+
+**Results:**
+
+| agentID	| wearable |	model |
+| :------------------: |  :------------------: |  :------------------: | 
+| SUB101	| Wearable.SUB101_GarminWatch	| Garmin Fenix7 |
+| SUB11	| Wearable.SUB11_GarminWatch |	Garmin Fenix7 |
+| SUB1910 |	Wearable.SUB1910_GarminWatch |	Garmin Fenix7 |
+| SUB4 |	Wearable.SUB4_Faros |	Faros 180 |
+| SUB4	| Wearable.SUB4_GarminWatch |	Garmin Fenix7 |
+| SUB400	|Wearable.SUB400_GarminWatch |	Garmin Fenix7 |
+| SUB500 |	Wearable.SUB500_GarminWatch |	Garmin Fenix7 |
+| SUB693 |	Wearable.SUB693_GarminWatch	Garmin | Fenix7 |
+| SUB7 |	Wearable.SUB7_Fitbit |	FitbitAir |
+| SUB7 |	Wearable.SUB7_GarminWatch	Garmin | Fenix7 |
+| SUB7 |	Wearable.SUB7_OuraRing |	Oura 4 |
+| SUB700 |	Wearable.SUB700_GarminWatch |	Garmin Fenix7 |
+| SUB890 |	Wearable.SUB890_GarminWatch	Garmin | Fenix7 |
+
