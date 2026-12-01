@@ -7,7 +7,7 @@
 7. What was the sampling rate for a specific physiological measure?
 
 9. On which body location was each wearable worn?
-10. What unit is a particular physiological measurement recorded in?
+10. In which unit is a given physiological measure recorded, for each wearable?
 
 13. Which agents have no observations of a given physiological measure?
 
