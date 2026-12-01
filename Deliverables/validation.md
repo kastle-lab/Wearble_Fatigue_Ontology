@@ -86,7 +86,7 @@ ORDER BY ?model
 
 **Results:**
 
-|model| wearable    |
+|model| location    |
 |:------------:| :---------: |
 | Fitbit Air | Location.Wrist|
 | Garmin Fenix7 | Location.Wrist|
@@ -118,7 +118,7 @@ ORDER BY ?agentID
 
 **Results:**
 
-| agentId    |
+| agentID   |
 | :---------: |
 | SUB101|
 | SUB11 |
@@ -129,3 +129,34 @@ ORDER BY ?agentID
 | SUB693 |
 | SUB700 |
 | SUB890 |
+
+
+## Competency Question Name
+
+**Competency Question:** "What specific survey(s) did an agent answer?"
+
+**Bridged Datasets:** Amelia's data
+
+**SPARQL Query:**
+
+```sparql
+PREFIX bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?survey
+WHERE {
+  ?agent bio:hasIdentifier/bio:identifierAsText "SUB7"^^xsd:string .
+  ?response a bio:Response ;
+            bio:providedBy ?agent ;
+            bio:answers ?item .
+  ?survey bio:hasItem ?item .
+}
+ORDER BY ?survey
+```
+
+**Results:**
+| survey              | 
+| :------------------: | 
+| Survey.FatigueRating         | 
+| Survey.FlowScale | 
+| Survey.NASA_TLX    |
