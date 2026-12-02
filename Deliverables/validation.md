@@ -9,14 +9,15 @@
 **SPARQL Query:**
 
 ```sparql
-PREFIX bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+PREFIX bio:  <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
 
 SELECT DISTINCT ?model ?measure
 WHERE {
   ?wearable a bio:Wearable ;
             bio:hasModel ?model ;
-            bio:madeObservation ?obs .
-  ?obs bio:observedProperty ?measure .
+            sosa:madeObservation ?obs .
+  ?obs sosa:observedProperty ?measure .
   ?measure a bio:PhysiologicalMeasure .
 }
 ORDER BY ?model ?measure
@@ -44,14 +45,15 @@ ORDER BY ?model ?measure
 ```sparql
 PREFIX bio:   <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
 PREFIX bio-r: <http://www.semanticweb.org/user/ontologies/2026/10/bio/resource#>
+PREFIX sosa:  <http://www.w3.org/ns/sosa/>
 
 SELECT DISTINCT ?model ?unit
 WHERE {
   ?wearable a bio:Wearable ;
             bio:hasModel ?model ;
-            bio:madeObservation ?obs .
-  ?obs bio:observedProperty bio-r:PhysiologicalMeasure.HeartRate ;
-       bio:hasResult/bio:hasQuantity/bio:hasQuantityValue/bio:hasUnit ?unit .
+            sosa:madeObservation ?obs .
+  ?obs sosa:observedProperty bio-r:PhysiologicalMeasure.HeartRate ;
+       sosa:hasResult/bio:hasQuantity/bio:hasQuantityValue/bio:hasUnit ?unit .
 }
 ORDER BY ?model
 ```
@@ -60,8 +62,8 @@ ORDER BY ?model
 
 |model| unit    |
 |:----------:| :-------: |
-|Garmin Fenix7|  Unit.BeatsPerMinute  |
-|Oura 4| Unit.BeatsPerMinute  |
+|Garmin Fenix7|  http://qudt.org/vocab/unit/BEAT-PER-MIN  |
+|Oura 4| http://qudt.org/vocab/unit/BEAT-PER-MIN  |
 
 
 ## Competency Question Name
@@ -101,15 +103,16 @@ ORDER BY ?model
 **SPARQL Query:**
 
 ```sparql
-PREFIX bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+PREFIX bio:  <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
 
 SELECT ?agentID
 WHERE {
   ?agent a bio:Actor ;
          bio:hasIdentifier/bio:identifierAsText ?agentID .
   FILTER NOT EXISTS {
-    ?obs bio:hasFeatureOfInterest ?agent ;
-         bio:observedProperty ?measure .
+    ?obs sosa:hasFeatureOfInterest ?agent ;
+         sosa:observedProperty ?measure .
     ?measure a bio:SleepMeasure .
   }
 }
@@ -143,23 +146,24 @@ ORDER BY ?agentID
 PREFIX bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-SELECT DISTINCT ?survey
+SELECT DISTINCT ?survey ?surveyName
 WHERE {
   ?agent bio:hasIdentifier/bio:identifierAsText "SUB7"^^xsd:string .
   ?response a bio:Response ;
             bio:providedBy ?agent ;
             bio:answers ?item .
   ?survey bio:hasItem ?item .
+  OPTIONAL { ?survey bio:hasSurveyName ?surveyName }
 }
 ORDER BY ?survey
 ```
 
 **Results:**
-| survey              | 
-| :------------------: | 
-| Survey.FatigueRating         | 
-| Survey.FlowScale | 
-| Survey.NASA_TLX    |
+| survey              | surveyName |
+| :------------------: |  :------------------: |
+| Survey.FatigueRating         | Samn-Perelli Fatigue Scale |
+| Survey.FlowScale | Flow Short Scale |
+| Survey.NASA_TLX    | NASA Task Load Index |
 
 
 ## Competency Question Name
@@ -173,29 +177,33 @@ ORDER BY ?survey
 ```sparql
 PREFIX bio:   <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
 PREFIX bio-r: <http://www.semanticweb.org/user/ontologies/2026/10/bio/resource#>
+PREFIX sosa:  <http://www.w3.org/ns/sosa/>
 PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
 
-SELECT ?item ?value
+SELECT ?itemText ?value
 WHERE {
   ?agent bio:hasIdentifier/bio:identifierAsText "SUB101"^^xsd:string .
   ?response a bio:Response ;
             bio:providedBy ?agent ;
             bio:answers ?item ;
-            bio:hasResult/bio:hasQuantity/bio:hasQuantityValue/bio:hasNumericValue ?value .
-  bio-r:Survey.FatigueRating bio:hasItem ?item .
+            sosa:hasResult/bio:hasQuantity/bio:hasQuantityValue/bio:hasNumericValue ?value .
+  bio-r:Survey.NASA_TLX bio:hasItem ?item .
+  ?item bio:hasItemText ?itemText .
 }
+ORDER BY ?response
+LIMIT 5
 
 ```
 
 **Results:**
 
-| item | value              | 
+| itemText | value              | 
 | :------------:| :------------------: | 
-| SurveyItem.fatigue | 3      | 
-| SurveyItem.fatigue | 3 | 
-| SurveyItem.fatigue | 3     |
-| SurveyItem.fatigue | 3     |
-| SurveyItem.fatigue | 3     |
+| The game required effort to reach the next level | 5      | 
+| I felt frustration while trying to complete the game | 5 | 
+| This game was mentally demanding | 5     |
+| I was satisfied with my performance | 4     |
+| I felt time pressure during this game | 5     |
 
 
 ## Competency Question Name
@@ -207,14 +215,15 @@ WHERE {
 **SPARQL Query:**
 
 ```sparql
-PREFIX bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX bio:  <http://www.semanticweb.org/user/ontologies/2026/10/bio/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 
 SELECT DISTINCT ?measure
 WHERE {
   ?agent bio:hasIdentifier/bio:identifierAsText "SUB101"^^xsd:string .
-  ?obs bio:hasFeatureOfInterest ?agent ;
-       bio:observedProperty ?measure .
+  ?obs sosa:hasFeatureOfInterest ?agent ;
+       sosa:observedProperty ?measure .
   ?measure a bio:PhysiologicalMeasure .
 }
 ORDER BY ?measure
@@ -259,7 +268,7 @@ ORDER BY ?agentID ?wearable
 | SUB101	| Wearable.SUB101_GarminWatch	| Garmin Fenix7 |
 | SUB11	| Wearable.SUB11_GarminWatch |	Garmin Fenix7 |
 | SUB1910 |	Wearable.SUB1910_GarminWatch |	Garmin Fenix7 |
-| SUB4 |	Wearable.SUB4_Faros |	Faros 180 |
+| SUB4 |	Wearable.SUB4_GarminWatch |	Garmin Fenix7 |
 | SUB4	| Wearable.SUB4_GarminWatch |	Garmin Fenix7 |
 | SUB400	|Wearable.SUB400_GarminWatch |	Garmin Fenix7 |
 | SUB500 |	Wearable.SUB500_GarminWatch |	Garmin Fenix7 |

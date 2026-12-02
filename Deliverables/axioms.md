@@ -209,16 +209,16 @@ NEED TO DISCUSS
 * Disjoint: `Actor DisjointWith Role` <br />
   Nothing can be both an actor and a role.
   
-* Scoped domain: `exhibits some Role SubClassOf Actor` <br />
+* Scoped domain: `performsRole some Role SubClassOf Actor` <br />
   Anything that performs a role must be an actor.
   
-* Scoped range: `Actor SubClassOf exhibits only Role` <br />
+* Scoped range: `Actor SubClassOf performsRole only Role` <br />
   Anything an actor performs must be a role.
   
-* Structural tautology: `Actor SubClassOf exhibits min 0 Role` <br />
-  An actor may exhibit zero or more roles.
+* Structural tautology: `Actor SubClassOf performsRole min 0 Role` <br />
+  An actor may perform zero or more roles.
   
-* Inverse Qualified Scoped Functionality: `Role SubClassOf inverse exhibits min 1 Actor` <br />
+* Inverse Qualified Scoped Functionality: `Role SubClassOf inverse performsRole some Actor` <br />
   Every role is performed by at least one actor.
 
 
