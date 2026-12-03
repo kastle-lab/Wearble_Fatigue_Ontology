@@ -320,6 +320,7 @@ Anything an observation is about must be an observable property.
 * Existential: `Observation SubClassOf observedProperty some ObservableProperty` <br />
 Every observation has at least one observable property.
 
+* Qualified Scoped Functionality: `Observation SubClassOf observedProperty exactly 1 ObservableProperty` <br /> 
 
 #### ObservationCollection hasMember Observation
 * Disjoint: `Observation DisjointWith ObservationCollection` <br />
@@ -369,7 +370,7 @@ Each observation collection has min one observation.
 * Scoped domain: `hasGoal some Goal SubClassOf Scenario` <br />
   Anything that has a goal must have a scenario.
   
-* Structural tautology: `Scenario SubClassOf scopedBy min 0 Goal` <br />
+* Structural tautology: `Scenario SubClassOf hasGoal min 0 Goal` <br />
   A scenario may have zero or more goals. 
 
   
@@ -433,7 +434,7 @@ Each observation collection has min one observation.
 ![QUDT module schema](../schema-diagrams/Identifier/Identifier.jpg)
 ### Axioms
 #### Agent hasIdentifier Identifier
-* Disjoint: `Quantity DisjointWith Identifier` <br />
+* Disjoint: `Agent DisjointWith Identifier` <br />
 
 * Scoped Domain: `hasIdentifier some Identifier SubClassOf Agent` <br />
 
@@ -485,26 +486,38 @@ Anything that has a quantity must be a result.
 * Inverse qualified scoped functionality: `Quantity SubClassOf inverse hasQuantity max 1 Result` <br />
   A quantity belongs to only one result.
 
-#### Result hasDataType DataType
-* Disjoint: `Result DisjointWith DataType` <br />
-  Nothing can be both a DataType and a Result.
-  
-* Scoped range: `Result SubClassOf hasDataType only DataType` <br />
-  Anything a Result has as its type must be a DataType.
-  
-* Existential: `Result SubClassOf hasDataType some DataType` <br />
-  Every Result has a type.
+#### DataTransformation hasOutput Result
+* Disjoint: `DataTransformation DisjointWith Result` <br />
+  A transformation is not a result.
 
-*  Qualified Scoped Functionality: `Result SubClassOf hasDataType exactly 1 DataType` <br />
-  Every Result has exactly one type
+* Scoped domain: `hasOutput some Result SubClassOf DataTransformation` <br />
+  Anything that outputs a result must be a transformation.
 
-#### Result participatesInDataTransformation DataTransformation
+* Scoped range: `DataTransformation SubClassOf hasOutput only Result` <br />
+  A transformation can only output results.
+
+* Structural tautology: `Result SubClassOf inverse(hasOutput) min 0 DataTransformation` <br />
+  A result may or may not come from a transformation.
+
+* Qualified scoped functionality: `DataTransformation SubClassOf hasOutput exactly 1 Result` <br />
+  Every transformation produces exactly one result.
+
+* Inverse qualified scoped functionality: `Result SubClassOf inverse(hasOutput) max 1 DataTransformation` <br />
+  A result comes from at most one transformation.
+
+
+#### Result isInputOf DataTransformation
 * Disjoint: `Result DisjointWith DataTransformation` <br />
+  A result is not a transformation.
 
-* Scoped Domain: `participatesInDataTransformation some DataTransformation SubClassOf Result` <br />
+* Scoped domain: `isInputOf some DataTransformation SubClassOf Result` <br />
+  Anything that is input to a transformation must be a result.
 
-* Scoped range: `Result SubClassOf participatesInDataTransformation only DataTransformation` <br />
+* Scoped range: `Result SubClassOf isInputOf only DataTransformation` <br />
+  A result can only be input to transformations.
 
-* Structual Tautology: `Result SubClassOf participatesInDataTransformation min 0 DataTransformation` <br />
+* Structural tautology: `Result SubClassOf isInputOf min 0 DataTransformation` <br />
+  A result may be input to any number of transformations.
 
-* Inverse Qualified Scoped Functionality: `DataTransformation SubClassOf inverse participatesInDataTransformation exactly 1 Result` <br />
+* Inverse qualified scoped functionality: `DataTransformation SubClassOf inverse(isInputOf) exactly 1 Result` <br />
+  Every transformation has exactly one input result.
