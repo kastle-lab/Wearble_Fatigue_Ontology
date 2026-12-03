@@ -431,7 +431,7 @@ Each observation collection has min one observation.
 
 
 ## Identifier
-![QUDT module schema](../schema-diagrams/Identifier/Identifier.jpg)
+![Identifier module schema](../schema-diagrams/Identifier/Identifier.jpg)
 ### Axioms
 #### Agent hasIdentifier Identifier
 * Disjoint: `Agent DisjointWith Identifier` <br />
@@ -464,6 +464,7 @@ Each observation collection has min one observation.
 
 
 ## DataTransformation
+![Data transformation module schema](../schema-diagrams/Data-Transformation/DataTransformation.jpg)
 
 ### Axioms
 
