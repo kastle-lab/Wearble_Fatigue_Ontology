@@ -497,13 +497,13 @@ Anything that has a quantity must be a result.
 * Scoped range: `DataTransformation SubClassOf hasOutput only Result` <br />
   A transformation can only output results.
 
-* Structural tautology: `Result SubClassOf inverse(hasOutput) min 0 DataTransformation` <br />
+* Structural tautology: `DataTransformation SubClassOf hasOutput min 0 Result` <br />
   A result may or may not come from a transformation.
 
 * Qualified scoped functionality: `DataTransformation SubClassOf hasOutput exactly 1 Result` <br />
   Every transformation produces exactly one result.
 
-* Inverse qualified scoped functionality: `Result SubClassOf inverse(hasOutput) max 1 DataTransformation` <br />
+* Inverse qualified scoped functionality: `Result SubClassOf inverse hasOutput max 1 DataTransformation` <br />
   A result comes from at most one transformation.
 
 
@@ -520,5 +520,5 @@ Anything that has a quantity must be a result.
 * Structural tautology: `Result SubClassOf isInputOf min 0 DataTransformation` <br />
   A result may be input to any number of transformations.
 
-* Inverse qualified scoped functionality: `DataTransformation SubClassOf inverse(isInputOf) exactly 1 Result` <br />
+* Inverse qualified scoped functionality: `DataTransformation SubClassOf inverse isInputOf exactly 1 Result` <br />
   Every transformation has exactly one input result.

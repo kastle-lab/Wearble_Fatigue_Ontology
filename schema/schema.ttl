@@ -1,0 +1,1354 @@
+@prefix : <http://www.semanticweb.org/user/ontologies/2026/10/bio#> .
+@prefix bio: <http://www.semanticweb.org/user/ontologies/2026/10/bio/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@base <http://www.semanticweb.org/user/ontologies/2026/10/bio#> .
+
+<http://www.semanticweb.org/user/ontologies/2026/10/bio> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://qudt.org/schema/qudt/hasQuantityKind
+qudt:hasQuantityKind rdf:type owl:ObjectProperty ;
+                     rdfs:domain qudt:Quantity ;
+                     rdfs:range qudt:QuantityKind .
+
+
+###  http://qudt.org/schema/qudt/hasQuantityValue
+qudt:hasQuantityValue rdf:type owl:ObjectProperty .
+
+
+###  http://qudt.org/schema/qudt/hasUnit
+qudt:hasUnit rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/answers
+bio:answers rdf:type owl:ObjectProperty ,
+                     owl:AsymmetricProperty ;
+            rdfs:domain bio:Response ;
+            rdfs:range bio:SurveyItem .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/contains
+bio:contains rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/determines
+bio:determines rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/endsAt
+bio:endsAt rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/exhibits
+bio:exhibits rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasDataType
+bio:hasDataType rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasGoal
+bio:hasGoal rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasIdentifier
+bio:hasIdentifier rdf:type owl:ObjectProperty ;
+                  rdfs:domain bio:Agent ;
+                  rdfs:range bio:Identifier .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasIdentifierType
+bio:hasIdentifierType rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasItem
+bio:hasItem rdf:type owl:ObjectProperty ;
+            rdfs:domain bio:Survey ;
+            rdfs:range bio:SurveyItem .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasNextStep
+bio:hasNextStep rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasOutput
+bio:hasOutput rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasQuantity
+bio:hasQuantity rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasResult
+bio:hasResult rdf:type owl:ObjectProperty ;
+              rdfs:domain sosa:Observation ;
+              rdfs:range sosa:Result .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasSubGoal
+bio:hasSubGoal rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasTemporalExtent
+bio:hasTemporalExtent rdf:type owl:ObjectProperty ;
+                      rdfs:domain sosa:Observation .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/informs
+bio:informs rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/isInputOf
+bio:isInputOf rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/isLocated
+bio:isLocated rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/observedProperty
+bio:observedProperty rdf:type owl:ObjectProperty ;
+                     rdfs:domain sosa:Observation ;
+                     rdfs:range sosa:ObservableProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/performsRole
+bio:performsRole rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/providedBy
+bio:providedBy rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/providesRole
+bio:providesRole rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/requiresEquipment
+bio:requiresEquipment rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/scopedBy
+bio:scopedBy rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/sets
+bio:sets rdf:type owl:ObjectProperty ;
+         rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/startsFrom
+bio:startsFrom rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/takesSurvey
+bio:takesSurvey rdf:type owl:ObjectProperty ;
+                rdfs:domain bio:Actor ;
+                rdfs:range bio:Survey .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/wears
+bio:wears rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/sosa/hasFeatureOfInterest
+sosa:hasFeatureOfInterest rdf:type owl:ObjectProperty ;
+                          rdfs:subPropertyOf owl:topObjectProperty ;
+                          rdfs:domain sosa:Observation .
+
+
+###  http://www.w3.org/ns/sosa/hasMember
+sosa:hasMember rdf:type owl:ObjectProperty ;
+               rdfs:range sosa:Observation .
+
+
+###  http://www.w3.org/ns/sosa/hosts
+sosa:hosts rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/sosa/madeObservation
+sosa:madeObservation rdf:type owl:ObjectProperty ;
+                     rdfs:domain bio:Agent ;
+                     rdfs:range sosa:Observation .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasBodyPart
+bio:hasBodyPart rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasItemText
+bio:hasItemText rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasModel
+bio:hasModel rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasNumericValue
+bio:hasNumericValue rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasSurveyName
+bio:hasSurveyName rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/hasValue
+bio:hasValue rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/identifierAsText
+bio:identifierAsText rdf:type owl:DatatypeProperty .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://qudt.org/schema/qudt/Quantity
+qudt:Quantity rdf:type owl:Class ;
+              rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                owl:onProperty qudt:hasQuantityKind ;
+                                owl:someValuesFrom qudt:QuantityKind
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty qudt:hasQuantityValue ;
+                                owl:someValuesFrom qudt:QuantityValue
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty [ owl:inverseOf bio:hasQuantity
+                                               ] ;
+                                owl:someValuesFrom sosa:Result
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty qudt:hasQuantityKind ;
+                                owl:allValuesFrom qudt:QuantityKind
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty qudt:hasQuantityValue ;
+                                owl:allValuesFrom qudt:QuantityValue
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty qudt:hasQuantityKind ;
+                                owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                owl:onClass qudt:QuantityKind
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty qudt:hasQuantityValue ;
+                                owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                owl:onClass qudt:QuantityValue
+                              ] ;
+              owl:disjointWith qudt:QuantityKind ,
+                               qudt:QuantityValue ,
+                               sosa:Result .
+
+
+###  http://qudt.org/schema/qudt/QuantityKind
+qudt:QuantityKind rdf:type owl:Class .
+
+
+###  http://qudt.org/schema/qudt/QuantityValue
+qudt:QuantityValue rdf:type owl:Class ;
+                   rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                     owl:onProperty qudt:hasUnit ;
+                                     owl:someValuesFrom qudt:Unit
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty qudt:hasUnit ;
+                                     owl:allValuesFrom qudt:Unit
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty qudt:hasUnit ;
+                                     owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                     owl:onClass qudt:Unit
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty bio:hasNumericValue ;
+                                     owl:someValuesFrom xsd:double
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty bio:hasNumericValue ;
+                                     owl:allValuesFrom xsd:double
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty bio:hasNumericValue ;
+                                     owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                     owl:onDataRange xsd:double
+                                   ] ;
+                   owl:disjointWith qudt:Unit .
+
+
+###  http://qudt.org/schema/qudt/Unit
+qudt:Unit rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Actor
+bio:Actor rdf:type owl:Class ;
+          rdfs:subClassOf bio:Agent ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:exhibits ;
+                            owl:allValuesFrom bio:Behavior
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:exhibits ;
+                            owl:allValuesFrom bio:Role
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:performsRole ;
+                            owl:allValuesFrom bio:Role
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:takesSurvey ;
+                            owl:allValuesFrom bio:Survey
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:wears ;
+                            owl:allValuesFrom bio:Wearable
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:exhibits ;
+                            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                            owl:onClass bio:Behavior
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:exhibits ;
+                            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                            owl:onClass bio:Role
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:performsRole ;
+                            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                            owl:onClass bio:Role
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:takesSurvey ;
+                            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                            owl:onClass bio:Survey
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:wears ;
+                            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                            owl:onClass bio:Wearable
+                          ] ;
+          owl:disjointWith bio:Behavior ,
+                           bio:Role ,
+                           bio:Survey ,
+                           bio:Wearable .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Agent
+bio:Agent rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:hasIdentifier ;
+                            owl:someValuesFrom bio:Identifier
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:hasIdentifier ;
+                            owl:allValuesFrom bio:Identifier
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty sosa:madeObservation ;
+                            owl:allValuesFrom sosa:Observation
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty sosa:madeObservation ;
+                            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                            owl:onClass sosa:Observation
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty bio:hasIdentifier ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onClass bio:Identifier
+                          ] ;
+          owl:disjointWith bio:Identifier ,
+                           sosa:Observation .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Behavior
+bio:Behavior rdf:type owl:Class ;
+             rdfs:subClassOf [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:informs ;
+                               owl:allValuesFrom bio:Interpretation
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:informs ;
+                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onClass bio:Interpretation
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty [ owl:inverseOf bio:exhibits
+                                              ] ;
+                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onClass bio:Actor
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty [ owl:inverseOf bio:informs
+                                              ] ;
+                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onClass bio:Interpretation
+                             ] .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/BlinkRate
+bio:BlinkRate rdf:type owl:Class ;
+              rdfs:subClassOf bio:PhysiologicalMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Cognitive
+bio:Cognitive rdf:type owl:Class ;
+              rdfs:subClassOf bio:Behavior .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/ComplexTemporalExtent
+bio:ComplexTemporalExtent rdf:type owl:Class ;
+                          owl:disjointWith bio:TemporalExtent .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Confirmation
+bio:Confirmation rdf:type owl:Class ;
+                 rdfs:subClassOf bio:Interpretation ;
+                 owl:disjointWith bio:Contradiction .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Contradiction
+bio:Contradiction rdf:type owl:Class ;
+                  rdfs:subClassOf bio:Interpretation .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/DataTransformation
+bio:DataTransformation rdf:type owl:Class ;
+                       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                         owl:onProperty bio:hasOutput ;
+                                         owl:allValuesFrom sosa:Result
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty bio:hasOutput ;
+                                         owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                         owl:onClass sosa:Result
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty bio:hasOutput ;
+                                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                         owl:onClass sosa:Result
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty [ owl:inverseOf bio:isInputOf
+                                                        ] ;
+                                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                         owl:onClass sosa:Result
+                                       ] ;
+                       owl:disjointWith sosa:Result .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Deception
+bio:Deception rdf:type owl:Class ;
+              rdfs:subClassOf bio:Behavior .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/DeepSleep
+bio:DeepSleep rdf:type owl:Class ;
+              rdfs:subClassOf bio:SleepStage .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Deviation
+bio:Deviation rdf:type owl:Class ;
+              rdfs:subClassOf bio:Behavior .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Equipment
+bio:Equipment rdf:type owl:Class ;
+              rdfs:subClassOf sosa:Platform ;
+              owl:disjointWith bio:Task .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Expectation
+bio:Expectation rdf:type owl:Class ;
+                rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                  owl:onProperty bio:determines ;
+                                  owl:allValuesFrom bio:Interpretation
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty bio:determines ;
+                                  owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                  owl:onClass bio:Interpretation
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty [ owl:inverseOf bio:sets
+                                                 ] ;
+                                  owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onClass bio:Role
+                                ] ;
+                owl:disjointWith bio:Interpretation ,
+                                 bio:Role .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/EyeGaze
+bio:EyeGaze rdf:type owl:Class ;
+            rdfs:subClassOf bio:PhysiologicalMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Fatigue
+bio:Fatigue rdf:type owl:Class ;
+            rdfs:subClassOf bio:Cognitive .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Flow
+bio:Flow rdf:type owl:Class ;
+         rdfs:subClassOf bio:Cognitive .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Goal
+bio:Goal rdf:type owl:Class ;
+         rdfs:subClassOf [ rdf:type owl:Restriction ;
+                           owl:onProperty bio:scopedBy ;
+                           owl:someValuesFrom bio:Task
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty bio:scopedBy ;
+                           owl:allValuesFrom bio:Task
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty bio:scopedBy ;
+                           owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                           owl:onClass bio:Task
+                         ] ;
+         owl:disjointWith bio:Scenario ,
+                          bio:Task .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/HeartRate
+bio:HeartRate rdf:type owl:Class ;
+              rdfs:subClassOf bio:PhysiologicalMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/HeartRateVariability
+bio:HeartRateVariability rdf:type owl:Class ;
+                         rdfs:subClassOf bio:PhysiologicalMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Human
+bio:Human rdf:type owl:Class ;
+          rdfs:subClassOf bio:Agent .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/IDType
+bio:IDType rdf:type owl:Class ;
+           owl:disjointWith bio:Identifier .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Identifier
+bio:Identifier rdf:type owl:Class ;
+               rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                 owl:onProperty bio:hasIdentifierType ;
+                                 owl:someValuesFrom bio:IDType
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty bio:hasIdentifierType ;
+                                 owl:allValuesFrom bio:IDType
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty bio:hasIdentifierType ;
+                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onClass bio:IDType
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty bio:identifierAsText ;
+                                 owl:someValuesFrom xsd:string
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty bio:identifierAsText ;
+                                 owl:allValuesFrom xsd:string
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty bio:identifierAsText ;
+                                 owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onDataRange xsd:string
+                               ] .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Interpretation
+bio:Interpretation rdf:type owl:Class ;
+                   rdfs:subClassOf bio:Behavior ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty [ owl:inverseOf bio:determines
+                                                    ] ;
+                                     owl:someValuesFrom bio:Expectation
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty bio:informs ;
+                                     owl:allValuesFrom bio:Behavior
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty bio:informs ;
+                                     owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                     owl:onClass bio:Behavior
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty [ owl:inverseOf bio:informs
+                                                    ] ;
+                                     owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                     owl:onClass bio:Behavior
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty [ owl:inverseOf bio:informs
+                                                    ] ;
+                                     owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                     owl:onClass sosa:Observation
+                                   ] .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/LightSleep
+bio:LightSleep rdf:type owl:Class ;
+               rdfs:subClassOf bio:SleepStage .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Location
+bio:Location rdf:type owl:Class ;
+             owl:disjointWith bio:Wearable .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Machine
+bio:Machine rdf:type owl:Class ;
+            rdfs:subClassOf bio:Agent .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/MaintainsAltitude
+bio:MaintainsAltitude rdf:type owl:Class ;
+                      rdfs:subClassOf bio:PerformanceMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/MaintainsLatitude
+bio:MaintainsLatitude rdf:type owl:Class ;
+                      rdfs:subClassOf bio:PerformanceMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/MaintainsLongitude
+bio:MaintainsLongitude rdf:type owl:Class ;
+                       rdfs:subClassOf bio:PerformanceMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/ObserverRole
+bio:ObserverRole rdf:type owl:Class ;
+                 rdfs:subClassOf bio:Role .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/ParticipantRole
+bio:ParticipantRole rdf:type owl:Class ;
+                    rdfs:subClassOf bio:Role .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/PerformanceMeasure
+bio:PerformanceMeasure rdf:type owl:Class ;
+                       rdfs:subClassOf sosa:ObservableProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/PhysiologicalMeasure
+bio:PhysiologicalMeasure rdf:type owl:Class ;
+                         rdfs:subClassOf sosa:ObservableProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/PointInTime
+bio:PointInTime rdf:type owl:Class ;
+                rdfs:subClassOf bio:ComplexTemporalExtent ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty bio:hasValue ;
+                                  owl:someValuesFrom xsd:dateTime
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty bio:hasValue ;
+                                  owl:allValuesFrom xsd:dateTime
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty bio:hasValue ;
+                                  owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                  owl:onDataRange xsd:dateTime
+                                ] ;
+                owl:disjointWith bio:TimeInterval .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/RemSleep
+bio:RemSleep rdf:type owl:Class ;
+             rdfs:subClassOf bio:SleepStage .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/RespiratoryRate
+bio:RespiratoryRate rdf:type owl:Class ;
+                    rdfs:subClassOf bio:PhysiologicalMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Response
+bio:Response rdf:type owl:Class ;
+             rdfs:subClassOf sosa:Observation ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:answers ;
+                               owl:someValuesFrom bio:SurveyItem
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:answers ;
+                               owl:allValuesFrom bio:SurveyItem
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:answers ;
+                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onClass bio:SurveyItem
+                             ] ;
+             owl:disjointWith bio:SurveyItem .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/ResponseRate
+bio:ResponseRate rdf:type owl:Class ;
+                 rdfs:subClassOf bio:PerformanceMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Role
+bio:Role rdf:type owl:Class ;
+         rdfs:subClassOf [ rdf:type owl:Restriction ;
+                           owl:onProperty [ owl:inverseOf bio:performsRole
+                                          ] ;
+                           owl:someValuesFrom bio:Actor
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty bio:sets ;
+                           owl:allValuesFrom bio:Expectation
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty bio:sets ;
+                           owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                           owl:onClass bio:Expectation
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty [ owl:inverseOf bio:exhibits
+                                          ] ;
+                           owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                           owl:onClass bio:Actor
+                         ] ;
+         owl:disjointWith bio:Scenario .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Scenario
+bio:Scenario rdf:type owl:Class ;
+             rdfs:subClassOf [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:providesRole ;
+                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                               owl:onClass bio:Role
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:scopedBy ;
+                               owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                               owl:onClass bio:Goal
+                             ] .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/SleepDuration
+bio:SleepDuration rdf:type owl:Class ;
+                  rdfs:subClassOf bio:SleepMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/SleepMeasure
+bio:SleepMeasure rdf:type owl:Class ;
+                 rdfs:subClassOf sosa:ObservableProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/SleepStage
+bio:SleepStage rdf:type owl:Class ;
+               rdfs:subClassOf bio:SleepMeasure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Survey
+bio:Survey rdf:type owl:Class ;
+           rdfs:subClassOf [ rdf:type owl:Restriction ;
+                             owl:onProperty bio:hasItem ;
+                             owl:someValuesFrom bio:SurveyItem
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty [ owl:inverseOf bio:takesSurvey
+                                            ] ;
+                             owl:someValuesFrom bio:Actor
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty bio:hasItem ;
+                             owl:allValuesFrom bio:SurveyItem
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty bio:hasItem ;
+                             owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onClass bio:SurveyItem
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty bio:hasSurveyName ;
+                             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:string
+                           ] ;
+           owl:disjointWith bio:SurveyItem .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/SurveyItem
+bio:SurveyItem rdf:type owl:Class ;
+               rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                 owl:onProperty [ owl:inverseOf bio:answers
+                                                ] ;
+                                 owl:someValuesFrom bio:Response
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty [ owl:inverseOf bio:answers
+                                                ] ;
+                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onClass bio:Response
+                               ] ,
+                               [ rdf:type owl:Restriction ;
+                                 owl:onProperty bio:hasItemText ;
+                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                 owl:onDataRange xsd:string
+                               ] .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Task
+bio:Task rdf:type owl:Class ;
+         rdfs:subClassOf [ rdf:type owl:Restriction ;
+                           owl:onProperty bio:requiresEquipment ;
+                           owl:allValuesFrom bio:Equipment
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty bio:requiresEquipment ;
+                           owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                           owl:onClass bio:Equipment
+                         ] .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Task-Oriented
+bio:Task-Oriented rdf:type owl:Class ;
+                  rdfs:subClassOf bio:Behavior .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/TemporalExtent
+bio:TemporalExtent rdf:type owl:Class ;
+                   rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                     owl:onProperty bio:contains ;
+                                     owl:someValuesFrom bio:ComplexTemporalExtent
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty bio:contains ;
+                                     owl:allValuesFrom bio:ComplexTemporalExtent
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty bio:contains ;
+                                     owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                     owl:onClass bio:ComplexTemporalExtent
+                                   ] ;
+                   owl:disjointWith sosa:Observation .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/TimeInterval
+bio:TimeInterval rdf:type owl:Class ;
+                 rdfs:subClassOf bio:ComplexTemporalExtent ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:endsAt ;
+                                   owl:someValuesFrom bio:PointInTime
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:startsFrom ;
+                                   owl:someValuesFrom bio:PointInTime
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:endsAt ;
+                                   owl:allValuesFrom bio:PointInTime
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:startsFrom ;
+                                   owl:allValuesFrom bio:PointInTime
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:endsAt ;
+                                   owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                   owl:onClass bio:PointInTime
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:startsFrom ;
+                                   owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                   owl:onClass bio:PointInTime
+                                 ] .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/10/bio/Wearable
+bio:Wearable rdf:type owl:Class ;
+             rdfs:subClassOf sosa:Platform ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:isLocated ;
+                               owl:someValuesFrom bio:Location
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty [ owl:inverseOf bio:wears
+                                              ] ;
+                               owl:someValuesFrom bio:Actor
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:isLocated ;
+                               owl:allValuesFrom bio:Location
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:isLocated ;
+                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onClass bio:Location
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:hasModel ;
+                               owl:someValuesFrom xsd:string
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:hasModel ;
+                               owl:allValuesFrom xsd:string
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:hasBodyPart ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onDataRange xsd:string
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty bio:hasModel ;
+                               owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onDataRange xsd:string
+                             ] .
+
+
+###  http://www.w3.org/ns/sosa/FeatureOfInterest
+sosa:FeatureOfInterest rdf:type owl:Class ;
+                       owl:disjointWith sosa:Observation .
+
+
+###  http://www.w3.org/ns/sosa/ObservableProperty
+sosa:ObservableProperty rdf:type owl:Class ;
+                        owl:disjointWith sosa:Observation .
+
+
+###  http://www.w3.org/ns/sosa/Observation
+sosa:Observation rdf:type owl:Class ;
+                 rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:hasResult ;
+                                   owl:someValuesFrom sosa:Result
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:observedProperty ;
+                                   owl:someValuesFrom sosa:ObservableProperty
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty sosa:hasFeatureOfInterest ;
+                                   owl:someValuesFrom sosa:FeatureOfInterest
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:hasResult ;
+                                   owl:allValuesFrom sosa:Result
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:hasTemporalExtent ;
+                                   owl:allValuesFrom bio:TemporalExtent
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:informs ;
+                                   owl:allValuesFrom bio:Interpretation
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:observedProperty ;
+                                   owl:allValuesFrom sosa:ObservableProperty
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty sosa:hasFeatureOfInterest ;
+                                   owl:allValuesFrom sosa:FeatureOfInterest
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:hasResult ;
+                                   owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                   owl:onClass sosa:Result
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:informs ;
+                                   owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                                   owl:onClass bio:Behavior
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:hasTemporalExtent ;
+                                   owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                   owl:onClass bio:TemporalExtent
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty bio:observedProperty ;
+                                   owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                   owl:onClass sosa:ObservableProperty
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty sosa:hasFeatureOfInterest ;
+                                   owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                   owl:onClass sosa:FeatureOfInterest
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty [ owl:inverseOf sosa:madeObservation
+                                                  ] ;
+                                   owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                   owl:onClass bio:Agent
+                                 ] ;
+                 owl:disjointWith sosa:Result .
+
+
+###  http://www.w3.org/ns/sosa/ObservationCollection
+sosa:ObservationCollection rdf:type owl:Class ;
+                           rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                             owl:onProperty sosa:hasMember ;
+                                             owl:someValuesFrom sosa:Observation
+                                           ] ,
+                                           [ rdf:type owl:Restriction ;
+                                             owl:onProperty sosa:hasMember ;
+                                             owl:allValuesFrom sosa:Observation
+                                           ] ,
+                                           [ rdf:type owl:Restriction ;
+                                             owl:onProperty sosa:hasMember ;
+                                             owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                             owl:onClass sosa:Observation
+                                           ] .
+
+
+###  http://www.w3.org/ns/sosa/Platform
+sosa:Platform rdf:type owl:Class ;
+              rdfs:subClassOf bio:Agent ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty sosa:hosts ;
+                                owl:allValuesFrom sosa:Sensor
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty sosa:hosts ;
+                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                owl:onClass sosa:Sensor
+                              ] ;
+              owl:disjointWith sosa:Sensor .
+
+
+###  http://www.w3.org/ns/sosa/Result
+sosa:Result rdf:type owl:Class ;
+            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                              owl:onProperty bio:hasQuantity ;
+                              owl:someValuesFrom qudt:Quantity
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty [ owl:inverseOf bio:hasResult
+                                             ] ;
+                              owl:someValuesFrom sosa:Observation
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty bio:hasQuantity ;
+                              owl:allValuesFrom qudt:Quantity
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty bio:isInputOf ;
+                              owl:allValuesFrom bio:DataTransformation
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty bio:hasOutput ;
+                              owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                              owl:onClass bio:DataTransformation
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty bio:isInputOf ;
+                              owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                              owl:onClass bio:DataTransformation
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty [ owl:inverseOf bio:hasOutput
+                                             ] ;
+                              owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+                              owl:onClass bio:DataTransformation
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty [ owl:inverseOf bio:hasResult
+                                             ] ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onClass sosa:Observation
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty bio:hasQuantity ;
+                              owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onClass qudt:Quantity
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty [ owl:inverseOf bio:hasOutput
+                                             ] ;
+                              owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onClass bio:DataTransformation
+                            ] .
+
+
+###  http://www.w3.org/ns/sosa/Sensor
+sosa:Sensor rdf:type owl:Class ;
+            rdfs:subClassOf bio:Agent .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty qudt:hasQuantityKind ;
+  owl:someValuesFrom qudt:QuantityKind ;
+  rdfs:subClassOf qudt:Quantity
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty qudt:hasQuantityValue ;
+  owl:someValuesFrom qudt:QuantityValue ;
+  rdfs:subClassOf qudt:Quantity
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty qudt:hasUnit ;
+  owl:someValuesFrom qudt:Unit ;
+  rdfs:subClassOf qudt:QuantityValue
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:answers ;
+  owl:someValuesFrom bio:SurveyItem ;
+  rdfs:subClassOf bio:Response
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:contains ;
+  owl:someValuesFrom bio:ComplexTemporalExtent ;
+  rdfs:subClassOf bio:TemporalExtent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:determines ;
+  owl:someValuesFrom bio:Interpretation ;
+  rdfs:subClassOf bio:Expectation
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:endsAt ;
+  owl:someValuesFrom bio:PointInTime ;
+  rdfs:subClassOf bio:TimeInterval
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:exhibits ;
+  owl:someValuesFrom bio:Behavior ;
+  rdfs:subClassOf bio:Actor
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:exhibits ;
+  owl:someValuesFrom bio:Role ;
+  rdfs:subClassOf bio:Actor
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:hasGoal ;
+  owl:someValuesFrom bio:Goal ;
+  rdfs:subClassOf bio:Scenario
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:hasIdentifier ;
+  owl:someValuesFrom bio:Identifier ;
+  rdfs:subClassOf bio:Agent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:hasIdentifierType ;
+  owl:someValuesFrom bio:IDType ;
+  rdfs:subClassOf bio:Identifier
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:hasItem ;
+  owl:someValuesFrom bio:SurveyItem ;
+  rdfs:subClassOf bio:Survey
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:hasOutput ;
+  owl:someValuesFrom sosa:Result ;
+  rdfs:subClassOf bio:DataTransformation
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:hasQuantity ;
+  owl:someValuesFrom qudt:Quantity ;
+  rdfs:subClassOf sosa:Result
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:hasResult ;
+  owl:someValuesFrom sosa:Result ;
+  rdfs:subClassOf sosa:Observation
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:informs ;
+  owl:someValuesFrom bio:Behavior ;
+  rdfs:subClassOf bio:Interpretation
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:informs ;
+  owl:someValuesFrom bio:Interpretation ;
+  rdfs:subClassOf bio:Behavior
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:informs ;
+  owl:someValuesFrom bio:Interpretation ;
+  rdfs:subClassOf sosa:Observation
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:isInputOf ;
+  owl:someValuesFrom bio:DataTransformation ;
+  rdfs:subClassOf sosa:Result
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:isLocated ;
+  owl:someValuesFrom bio:Location ;
+  rdfs:subClassOf bio:Wearable
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:observedProperty ;
+  owl:someValuesFrom sosa:ObservableProperty ;
+  rdfs:subClassOf sosa:Observation
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:performsRole ;
+  owl:someValuesFrom bio:Role ;
+  rdfs:subClassOf bio:Actor
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:providesRole ;
+  owl:someValuesFrom bio:Role ;
+  rdfs:subClassOf bio:Scenario
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:requiresEquipment ;
+  owl:someValuesFrom bio:Equipment ;
+  rdfs:subClassOf bio:Task
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:scopedBy ;
+  owl:someValuesFrom bio:Task ;
+  rdfs:subClassOf bio:Goal
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:sets ;
+  owl:someValuesFrom bio:Expectation ;
+  rdfs:subClassOf bio:Role
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:startsFrom ;
+  owl:someValuesFrom bio:PointInTime ;
+  rdfs:subClassOf bio:TimeInterval
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:takesSurvey ;
+  owl:someValuesFrom bio:Survey ;
+  rdfs:subClassOf bio:Actor
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:wears ;
+  owl:someValuesFrom bio:Wearable ;
+  rdfs:subClassOf bio:Actor
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty sosa:hasFeatureOfInterest ;
+  owl:someValuesFrom sosa:FeatureOfInterest ;
+  rdfs:subClassOf sosa:Observation
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty sosa:hasMember ;
+  owl:someValuesFrom sosa:Observation ;
+  rdfs:subClassOf sosa:ObservationCollection
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty sosa:madeObservation ;
+  owl:someValuesFrom sosa:Observation ;
+  rdfs:subClassOf bio:Agent
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:hasModel ;
+  owl:someValuesFrom xsd:string ;
+  rdfs:subClassOf bio:Wearable
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:hasNumericValue ;
+  owl:someValuesFrom xsd:double ;
+  rdfs:subClassOf qudt:QuantityValue
+] .
+
+
+[ rdf:type owl:Restriction ;
+  owl:onProperty bio:hasValue ;
+  owl:someValuesFrom xsd:dateTime ;
+  rdfs:subClassOf bio:PointInTime
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
