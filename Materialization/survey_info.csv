@@ -1,0 +1,18 @@
+survey_id,survey_name,item_id,item_text
+NASA_TLX,NASA Task Load Index,nasa_mental_demand,This game was mentally demanding
+NASA_TLX,NASA Task Load Index,nasa_time_pressure,I felt time pressure during this game
+NASA_TLX,NASA Task Load Index,nasa_performance,I was satisfied with my performance
+NASA_TLX,NASA Task Load Index,nasa_effort,The game required effort to reach the next level
+NASA_TLX,NASA Task Load Index,nasa_frustration, I felt frustration while trying to complete the game
+FlowScale,Flow Short Scale,flow_skill_fit,I felt like my skill level was appropriate while playing the game
+FlowScale,Flow Short Scale,flow_action_fluency,My actions were fluid and smooth
+FlowScale,Flow Short Scale,flow_focus,I felt focused on the game
+FlowScale,Flow Short Scale,flow_time_distortion,I didn't notice time passing
+FlowScale,Flow Short Scale,flow_feedback_clarity,During the game I could tell how well I was doing
+FlowScale,Flow Short Scale,flow_goal_clarity,I knew the steps I needed to follow to complete the game
+FlowScale,Flow Short Scale,flow_absorption,I was totally absorbed in the game
+FlowScale,Flow Short Scale,flow_control,Everything was under my control
+FlowScale,Flow Short Scale,flow_reengagement,Playing the game made me want to play again
+FlowScale,Flow Short Scale,flow_worry,I was worried about failing
+FatigueRating,Samn-Perelli Fatigue Scale,fatigue,"Rate your fatigue right now	"
+"	",,,
