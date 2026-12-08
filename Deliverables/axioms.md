@@ -21,6 +21,17 @@ Any Survey must have a Survey Item.
   Survey has atleast one SurveyItem
 
 
+#### Response providedBy Actor
+* disjoint: `Response Disjointwith Actor` <br/>
+
+* Scoped Domain: `providedBy some Actor SubClassOf Response` <br/>
+
+* Scoped Range: `Response SubClassOf providedBy only Actor` <br/>
+
+* Existential: `Response SubClassOf providedBy some Actor` <br />
+
+* Qualified scoped Funcationality: `Response SubClassOf providedBy max 1 Actor` <br/>
+
 #### Response answers SurveyItem <br />
 
 * disjoint: `Response DisjointWith SurveyItem` <br />
